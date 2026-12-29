@@ -1,14 +1,9 @@
 # Occupancy Detection from Scratch
 
-Is anyone in the office? A decision tree, a random forest and a recurrent neural network answer from sensor readings. All three are written in plain NumPy and tested on a week they never saw.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 
-## What I found
-
-**1. With a light sensor, no model is needed.** One rule, light above 375.5 lux, is right 99.4% of the time. The best model reaches 98.3%.
-
-**2. Without it, the models fail on a new week.** They learned the climate of the training week instead of the signs of people. An empty office averaged 490 ppm of CO2 that week and 713 ppm in the test week, so the forest reported people in the room for 49% of the empty time.
-
-**3. Giving them changes instead of raw values repairs much of that.** "CO2 rose by 40 ppm in 25 minutes" means the same thing in any week. The forest's false alarms fell from 49% to 16%.
+**Can simple sensors tell whether an office is occupied? A decision tree, a random forest and a recurrent neural network, written in plain NumPy and tested on a week they never saw.**
 
 ```mermaid
 ---
@@ -18,11 +13,28 @@ config:
       plotColorPalette: "#4f46b5"
 ---
 xychart-beta
-    title "Macro F1 on 11-18 February, without the light sensor"
-    x-axis ["Always empty", "RNN raw", "RNN changes", "Forest raw", "Forest changes"]
-    y-axis "Macro F1" 0 --> 1
-    bar [0.44, 0.42, 0.69, 0.50, 0.71]
+    title "How often an empty office was reported as occupied (lower is better)"
+    x-axis ["Forest before", "Forest after", "RNN before", "RNN after"]
+    y-axis "False alarms (%)" 0 --> 60
+    bar [49, 16, 46, 12]
 ```
+
+*Without the light sensor, before and after changing what the models are given.*
+
+## Highlights
+
+- **98.3% accuracy on a new week** using temperature, humidity, light and CO2
+- **Found out why the models failed without light.** They had memorised the climate of the training week, not the signs of people
+- **Cut false alarms from 49% to 16%** by changing the input, not the model
+- **Built and checked from scratch.** The neural network's gradients match numerical ones, and the tree and forest are compared with scikit-learn
+
+## What went wrong, and the fix
+
+**With a light sensor, the problem is easy.** One rule, light above 375.5 lux, is right 99.4% of the time and beats every model here.
+
+**Without it, the models failed on a new week.** An empty office averaged 490 ppm of CO2 in the training week and 713 ppm in the test week. The models had learned that high CO2 means people, so they saw people in an empty room.
+
+**The fix was to give them changes instead of raw values.** "CO2 rose by 40 ppm in 25 minutes" means the same thing in any week.
 
 ## Results
 
@@ -34,7 +46,7 @@ Trained on 4-10 February 2015 and tested on 11-18 February. Each model score is 
 | No light | 74.3% (0.68) | 53.9% (0.50) | 49.9% (0.42) |
 | No light, changes only | 78.5% (0.70) | 79.5% (0.71) | 80.0% (0.69) |
 
-Accuracy, with macro F1 in brackets. The office was empty 79% of the time, so a model that always answers "empty" gets 79.0% accuracy but only 0.44 macro F1. That is why both are shown. [`results.csv`](results.csv) also has the scores for 2-4 February.
+Accuracy, with macro F1 in brackets. The office was empty 79% of the time, so always answering "empty" gets 79.0% accuracy but only 0.44 macro F1. That is why both are shown. [`results.csv`](results.csv) also has the scores for 2-4 February.
 
 ## How it works
 
