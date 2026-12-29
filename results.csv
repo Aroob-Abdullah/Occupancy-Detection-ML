@@ -1,0 +1,23 @@
+inputs,model,test_days,runs,accuracy,macro_f1,lowest_f1,highest_f1
+baseline,always empty,before,1,0.642,0.391,0.391,0.391
+baseline,always empty,after,1,0.790,0.441,0.441,0.441
+baseline,one split on light,before,1,0.975,0.974,0.974,0.974
+baseline,one split on light,after,1,0.994,0.991,0.991,0.991
+all sensors,decision tree,before,5,0.795,0.739,0.728,0.775
+all sensors,decision tree,after,5,0.962,0.939,0.916,0.984
+all sensors,random forest,before,5,0.914,0.903,0.896,0.911
+all sensors,random forest,after,5,0.961,0.937,0.922,0.947
+all sensors,RNN,before,5,0.971,0.969,0.946,0.976
+all sensors,RNN,after,5,0.983,0.973,0.939,0.991
+no light,decision tree,before,5,0.837,0.820,0.808,0.832
+no light,decision tree,after,5,0.743,0.678,0.659,0.684
+no light,random forest,before,5,0.801,0.771,0.706,0.831
+no light,random forest,after,5,0.539,0.502,0.431,0.579
+no light,RNN,before,5,0.734,0.644,0.574,0.709
+no light,RNN,after,5,0.499,0.421,0.366,0.498
+"no light, changes only",decision tree,before,5,0.887,0.871,0.868,0.873
+"no light, changes only",decision tree,after,5,0.785,0.696,0.691,0.700
+"no light, changes only",random forest,before,5,0.889,0.874,0.857,0.884
+"no light, changes only",random forest,after,5,0.795,0.713,0.704,0.715
+"no light, changes only",RNN,before,5,0.848,0.818,0.813,0.824
+"no light, changes only",RNN,after,5,0.800,0.692,0.671,0.704
