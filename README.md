@@ -8,18 +8,19 @@
 ```mermaid
 ---
 config:
+  xyChart:
+    height: 340
   themeVariables:
     xyChart:
       plotColorPalette: "#4f46b5"
 ---
-xychart-beta
-    title "How often an empty office was reported as occupied (lower is better)"
+xychart-beta horizontal
     x-axis ["Forest before", "Forest after", "RNN before", "RNN after"]
     y-axis "False alarms (%)" 0 --> 60
     bar [49, 16, 46, 12]
 ```
 
-*Without the light sensor, before and after changing what the models are given.*
+*How often an empty office was reported as occupied, so lower is better. No light sensor, before and after changing what the models are given.*
 
 ## Highlights
 
@@ -51,13 +52,12 @@ Accuracy, with macro F1 in brackets. The office was empty 79% of the time, so al
 ## How it works
 
 ```mermaid
-flowchart LR
-    A["One reading per minute:<br/>temperature, humidity, light, CO2"] --> B["Last 25 minutes<br/>as 6 readings"]
+flowchart TB
+    A["One reading per minute<br/>(temperature, humidity, light, CO2)"] --> B["Last 25 minutes<br/>as 6 readings"]
     B --> C["Raw values"]
     B --> D["Change since<br/>the first reading"]
-    C --> E["Tree, forest, RNN"]
+    C --> E["Tree, forest or RNN:<br/>occupied now?"]
     D --> E
-    E --> F["Occupied now?"]
 ```
 
 | File | Contents |
